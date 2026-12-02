@@ -8,6 +8,7 @@ WORDMARK = 'assets/logo-wordmark.png'
 MARK = 'assets/ln-mark.png'
 PAYROLL = 'assets/payroll-ipad.jpg'
 BREAK = 'assets/break-room-ipad.jpg'
+SUPPORT_PHONE, SUPPORT_TEL = '(855) 536-6824', '+18555366824'
 MAILTO = 'mailto:contact@lenouai.com?subject=LeNouPOS%20-%20Get%20Started'
 
 def page(title, body, h, desc="LeNouPOS: salon POS, fair turn list, job alerts, appointments and payroll for nail salons, spas and hair salons."):
@@ -80,7 +81,7 @@ def footer():
                    f'<img src="{WORDMARK}" alt="LeNou POS" style="height: 30px; width: auto; align-self: flex-start">'
                    f'<span style="font-size: 15px; color: {MUTED}; line-height: 22px; max-width: 340px">The salon POS for nail salons, spas and hair salons. A product of LeNou Technologies LLC.</span></div>'
                    + col('PRODUCT', [('Features', 'index.html#features'), ('Pricing', 'pricing.html'), ('Get Started', 'pricing.html#get-started')])
-                   + col('HELP', [('Support', 'support.html'), ('Privacy Policy', 'privacy.html'), ('Terms of Service', 'terms.html')])
+                   + col('HELP', [('Support', 'support.html'), ('Privacy Policy', 'privacy.html'), ('Terms of Service', 'terms.html'), ('Text Message Terms', 'sms-terms.html')])
                    + '</div>'
                    f'<div style="margin-top: 36px; padding-top: 20px; border-top: 1px solid {BORDER}; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: {MUTED}">'
                    f'<span>© 2026 LeNou Technologies LLC · Oklahoma, USA</span><span style="flex: 1"></span><a href="mailto:contact@lenouai.com" style="color: {MUTED}">contact@lenouai.com</a></div>')
@@ -299,8 +300,12 @@ support = (f'<section style="padding: 64px 0 80px">'
            + wrap(f'<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px">' + eyebrow('SUPPORT') +
                   f'<h1 style="margin: 0; font-size: 52px; line-height: 60px; font-weight: 800">How can we help?</h1>'
                   f'<p style="margin: 0; font-size: 19px; color: {MUTED}">Real people who work in a salon answer every message.</p></div>'
-                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 48px; max-width: 760px">'
+                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 48px; max-width: 1100px">'
                   + contact('<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 7L2 7"></path>', 'Email', '<a href="mailto:contact@lenouai.com" style="color: inherit">contact@lenouai.com</a>', 'We usually answer within one business day.')
+                  + contact('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path>', 'Call or Text', f'<a href="tel:{SUPPORT_TEL}" style="color: inherit">{SUPPORT_PHONE}</a>',
+                            'For salon owners and staff using LeNouPOS. Text us your question and we text you back. '
+                            'By texting this number you agree to get text replies from LeNou Support about your request. Msg frequency varies. Msg &amp; data rates may apply. '
+                            'Reply STOP to opt out, HELP for help. <a href="sms-terms.html">Text Message Terms</a> · <a href="privacy.html">Privacy Policy</a>.')
                   + contact('<path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>', 'Mail', 'LeNou Technologies LLC', '2532 Woods Edge Dr., Edmond, OK 73034')
                   + '</div>'
                   f'<h2 style="margin: 0 0 20px; font-size: 32px; font-weight: 800">Common questions</h2><div style="display: flex; flex-direction: column; gap: 12px">{sfaqh}</div>')
@@ -334,12 +339,15 @@ privacy = [
     ('How we use it', ['To run the app for the salon, keep records accurate, send job alerts and paystubs, give support, and keep the service secure. We do not sell personal information and we do not use it for ads.']),
     ('Customer data belongs to the salon', ['Each salon controls its own customer records. A customer who wants their data changed or deleted can ask the salon or email us.']),
     ('Who we share with', ['Only service providers that help us run LeNouPOS: database and hosting, crash reporting, app updates and push notifications, and text messages when the salon turns them on. They may use the data only for us.']),
+    ('Text messages', ['When you text LeNou Support, we use your phone number and messages only to answer you. Reply STOP to stop our texts at any time. '
+                       'No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. '
+                       'All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.']),
     ('How long we keep it', ['While the salon’s account is active, and then as long as the law requires for tax and payroll records. A salon can ask for an export and deletion when it leaves.']),
     ('Security', ['Each salon’s data is kept separate. Staff see only what their role allows; technicians never see customers’ phone numbers.']),
     ('Children', ['LeNouPOS is a business app and is not meant for children under 13.']),
     ('Contact', ['contact@lenouai.com · LeNou Technologies LLC, 2532 Woods Edge Dr., Edmond, OK 73034']),
 ]
-files['privacy.html'] = page('Privacy Policy · LeNouPOS', nav('') + legal('Privacy Policy', 'November 18, 2026', privacy) + footer(), 2300)
+files['privacy.html'] = page('Privacy Policy · LeNouPOS', nav('') + legal('Privacy Policy', 'December 2, 2026', privacy) + footer(), 2300)
 
 terms = [
     ('Your account', ['The salon owner signs up on this website and is responsible for the staff accounts and devices they add.']),
@@ -352,6 +360,26 @@ terms = [
     ('Governing law', ['These terms are governed by the laws of the State of Oklahoma, USA.']),
     ('Contact', ['contact@lenouai.com · LeNou Technologies LLC, 2532 Woods Edge Dr., Edmond, OK 73034']),
 ]
+sms_terms = [
+    ('The program', ['LeNou Support Text Messages are sent by LeNou Technologies LLC, the maker of LeNouPOS, from ' + SUPPORT_PHONE + '. '
+                     'They are for salon owners and salon staff who use LeNouPOS and want help by text.']),
+    ('What we text', ['Replies to the questions you send us.',
+                      'Updates and follow-ups on a support request you opened with us (by text, phone or email), for example "Your iPad setup is fixed" or "Can we call you at 3 PM?".',
+                      'We never send marketing or advertising texts from this number.']),
+    ('How you agree', ['You agree by texting us first at ' + SUPPORT_PHONE + ', or by asking us on a call or by email to text you about your request. '
+                       'Texting us is optional: you can always reach us by phone or email at contact@lenouai.com instead. '
+                       'Agreeing is never a condition of buying or using LeNouPOS.']),
+    ('How often', ['Message frequency varies with your support requests. Message and data rates may apply.']),
+    ('Stop or get help', ['Reply STOP at any time to stop our texts. We send one last text to confirm, and then no more texts unless you text us again. '
+                          'Reply HELP for help, or email contact@lenouai.com.']),
+    ('Carriers', ['Mobile carriers are not liable for delayed or undelivered messages.']),
+    ('Your privacy', ['We use your phone number and messages only to answer you. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. '
+                      'All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties. '
+                      'See our <a href="privacy.html">Privacy Policy</a>.']),
+    ('Contact', ['contact@lenouai.com · ' + SUPPORT_PHONE + ' · LeNou Technologies LLC, 2532 Woods Edge Dr., Edmond, OK 73034']),
+]
+files['sms-terms.html'] = page('Text Message Terms · LeNouPOS', nav('') + legal('LeNou Support Text Message Terms', 'December 2, 2026', sms_terms) + footer(), 1900)
+
 files['terms.html'] = page('Terms of Service · LeNouPOS', nav('') + legal('Terms of Service', 'November 18, 2026', terms) + footer(), 1900)
 
 for f, src in files.items():
