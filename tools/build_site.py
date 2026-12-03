@@ -364,9 +364,9 @@ sms_terms = [
     ('The program', ['LeNou Support Text Messages are sent by LeNou Technologies LLC, the maker of LeNouPOS, from ' + SUPPORT_PHONE + '. '
                      'They are for salon owners and salon staff who use LeNouPOS and want help by text.']),
     ('What we text', ['Replies to the questions you send us.',
-                      'Updates and follow-ups on a support request you opened with us (by text, phone or email), for example "Your iPad setup is fixed" or "Can we call you at 3 PM?".',
+                      'Follow-ups on a question you texted us, for example "Your iPad setup is fixed. Please restart the app."',
                       'We never send marketing or advertising texts from this number.']),
-    ('How you agree', ['You agree by texting us first at ' + SUPPORT_PHONE + ', or by asking us on a call or by email to text you about your request. '
+    ('How you agree', ['Salon owners and staff who use LeNouPOS agree by texting us first at ' + SUPPORT_PHONE + '. That is the only way to join: we never start a text conversation with someone who has not texted us. '
                        'Texting us is optional: you can always reach us by phone or email at contact@lenouai.com instead. '
                        'Agreeing is never a condition of buying or using LeNouPOS.']),
     ('How often', ['Message frequency varies with your support requests. Message and data rates may apply.']),
@@ -378,7 +378,7 @@ sms_terms = [
                       'See our <a href="privacy.html">Privacy Policy</a>.']),
     ('Contact', ['contact@lenouai.com · ' + SUPPORT_PHONE + ' · LeNou Technologies LLC, 2532 Woods Edge Dr., Edmond, OK 73034']),
 ]
-files['sms-terms.html'] = page('Text Message Terms · LeNouPOS', nav('') + legal('LeNou Support Text Message Terms', 'December 2, 2026', sms_terms) + footer(), 1900)
+files['sms-terms.html'] = page('Text Message Terms · LeNouPOS', nav('') + legal('LeNou Support Text Message Terms', 'December 3, 2026', sms_terms) + footer(), 1900)
 
 files['terms.html'] = page('Terms of Service · LeNouPOS', nav('') + legal('Terms of Service', 'November 18, 2026', terms) + footer(), 1900)
 
