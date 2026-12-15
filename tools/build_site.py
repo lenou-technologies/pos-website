@@ -177,6 +177,24 @@ def ad_grid(ads, cls, lang):
                     f'<img src="assets/ads/{f}.jpg" alt="{alt}" width="1080" height="1350" loading="lazy" style="display: block; width: 100%; height: auto"></a>'
                     for f, alt in ads)
     return f'<div class="{cls}" lang="{lang}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">{cards}</div>'
+# The whole front desk (owner 15/12/2026): a wide card above the six pictures, in the same language tab.
+def desk_card(cls, lang, img, alt, title, text, points):
+    rows = ''.join(f'<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 18px; line-height: 28px">{icon('<path d="M20 6 9 17l-5-5"></path>', 24, GREEN)}<span>{x}</span></li>' for x in points)
+    return (f'<div class="{cls}" lang="{lang}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px 48px; align-items: center; margin-bottom: 20px; padding: 24px; border-radius: 24px; border: 1px solid {BORDER}; background: {PANEL}">'
+            f'<a href="assets/ads/{img}.jpg" style="display: block; border-radius: 18px; overflow: hidden"><img src="assets/ads/{img}.jpg" alt="{alt}" width="1080" height="1350" loading="lazy" style="display: block; width: 100%; height: auto"></a>'
+            f'<div style="display: flex; flex-direction: column; gap: 20px"><h3 style="margin: 0; font-size: 34px; line-height: 42px; font-weight: 800; text-wrap: balance">{title}</h3>'
+            f'<p style="margin: 0; font-size: 18px; line-height: 28px; color: {MUTED}">{text}</p>'
+            f'<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">{rows}</ul></div></div>')
+
+desk = (desk_card('gal-en', 'en', 'en-7-front-desk-system',
+                  'One app runs your whole front desk: LeNouPOS on an iPad stand with a cash drawer, card machine, receipt printer and scanner.',
+                  'Start with the iPad you have', 'You don’t need a whole new counter to run LeNouPOS.',
+                  ['All you need is an iPad for the front desk', 'Card payments stay on your own card machine', 'Add a receipt printer, cash drawer or scanner when you are ready'])
+        + desk_card('gal-vi', 'vi', 'vi-7-ca-quay-tiem',
+                  'Một app chạy cả quầy tiệm: LeNouPOS trên iPad có chân đế, cùng ngăn kéo tiền, máy cà thẻ, máy in và máy scan.',
+                  'Bắt đầu với iPad tiệm đang có', 'Không cần thay cả quầy mới dùng được LeNouPOS.',
+                  ['Chỉ cần một iPad ở quầy', 'Cà thẻ vẫn trên máy tiệm đang dùng', 'Máy in, ngăn kéo tiền và máy scan thêm sau cũng được']))
+
 gallery = (f'<section id="pictures" style="padding: 72px 0 24px">'
            + wrap(f'<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; max-width: 760px">' + eyebrow('SEE IT IN ACTION') +
                   f'<h2 style="margin: 0; font-size: 40px; line-height: 48px; font-weight: 800">LeNouPOS at a glance</h2>'
@@ -184,7 +202,7 @@ gallery = (f'<section id="pictures" style="padding: 72px 0 24px">'
                   '<input type="radio" name="gal-lang" id="gal-en" class="gal-radio" checked><input type="radio" name="gal-lang" id="gal-vi" class="gal-radio">'
                   '<div class="gal-tabs" role="group" aria-label="Language of the pictures" style="display: flex; gap: 10px; margin-bottom: 24px">'
                   '<label for="gal-en" class="gal-tab">English</label><label for="gal-vi" class="gal-tab" lang="vi">Tiếng Việt</label></div>'
-                  + ad_grid(ADS_EN, 'gal-en', 'en') + ad_grid(ADS_VI, 'gal-vi', 'vi'))
+                  + desk + ad_grid(ADS_EN, 'gal-en', 'en') + ad_grid(ADS_VI, 'gal-vi', 'vi'))
            + '</section>')
 
 steps = [('1', 'Check In', 'The customer checks in on the iPad or at the desk.'),
