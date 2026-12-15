@@ -33,6 +33,11 @@ html{{scroll-behavior:smooth}}
 body{{margin:0;background:{BG}}}
 a{{color:{GOLD}}}a:hover{{color:#F6D9AD}}
 a:focus-visible,button:focus-visible,summary:focus-visible{{outline:2px solid {GOLD};outline-offset:3px}}
+.gal-radio{{position:absolute;opacity:0;width:1px;height:1px}}
+.gal-tab{{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;border:1px solid {BORDER2};font-size:16px;font-weight:700;cursor:pointer;color:{TEXT}}}
+#gal-en:checked~.gal-tabs label[for=gal-en],#gal-vi:checked~.gal-tabs label[for=gal-vi]{{background:{GOLD};border-color:{GOLD};color:{BG}}}
+#gal-en:focus-visible~.gal-tabs label[for=gal-en],#gal-vi:focus-visible~.gal-tabs label[for=gal-vi]{{outline:2px solid {GOLD};outline-offset:3px}}
+#gal-en:checked~.gal-vi,#gal-vi:checked~.gal-en{{display:none !important}}
 @media (max-width: 640px) {{
   h1{{font-size:38px !important;line-height:44px !important}}
   h2{{font-size:28px !important;line-height:34px !important}}
@@ -150,6 +155,38 @@ features = (f'<section id="features" style="padding: 56px 0; background: {DEEP}"
                    f'<p style="margin: 28px 0 0; font-size: 16px; color: {MUTED}">Also: stations and rooms, add-on services, customer notes, no-show rules, time clock with QR, supplies and loss report.</p>')
             + '</section>')
 
+# Ad pictures (owner 15/12/2026): the same six pictures in English and Tiếng Việt, a tab to switch.
+ADS_EN = [
+    ('en-1-caller-id', 'Know who is calling before you say hello: the customer’s name, VIP mark and last visits show on the POS when the salon phone rings. New numbers can be booked at once, and customers can text the salon’s own number.'),
+    ('en-2-supplies', 'Every liner, every glove, counted: finishing a pedicure takes its supplies out of stock, and the Supplies page shows what is in stock, used this month and bought this month.'),
+    ('en-3-tech-app', 'Give every tech their own app: new jobs ring their phone, with paystubs, added services, time off requests, client feedback and salon news in one place.'),
+    ('en-4-customer-app', 'Your whole salon in their pocket: the MyLeNou customer app for points, balance, bookings, check-in by scan, e-gifts, paying in the app and the salon’s products.'),
+    ('en-5-call-techs', 'Retire the pagers and walkie-talkies: the front desk assigns a job and the technician’s phone rings; guests and technicians can call the front desk with one tap.'),
+    ('en-6-new-salon', 'Opening a salon? LeNou helps with the POS, the phone line, card rates, printing, TV ads and an opening-day checklist.'),
+]
+ADS_VI = [
+    ('vi-1-goi-hien-ten', 'Chuông vừa reo, đã biết ai gọi: tên khách, dấu VIP và các lần làm trước hiện ngay trên POS khi điện thoại tiệm reo. Số mới lưu hẹn luôn, và nhắn tin với khách bằng chính số phone tiệm.'),
+    ('vi-2-supplies', 'Supplies dùng bao nhiêu, POS đếm hết: làm xong một bộ pedicure là kho tự trừ, trang Supplies cho biết còn bao nhiêu, dùng bao nhiêu và mua bao nhiêu trong tháng.'),
+    ('vi-3-app-tho', 'App riêng cho thợ: tới turn là máy thợ reo, có phiếu lương, tự thêm dịch vụ, xin ngày nghỉ, feedback của khách và thông báo của chủ.'),
+    ('vi-4-app-khach', 'Cả tiệm nằm gọn trong phone của khách: app MyLeNou có điểm thưởng, số dư, đặt lịch, quét mã check-in, mua gift online, trả tiền bằng app và sản phẩm của tiệm.'),
+    ('vi-5-goi-tho', 'Bỏ pager, bỏ luôn bộ đàm: front desk giao việc là phone của thợ reo; khách và thợ cần giúp chỉ cần bấm app là manager tới.'),
+    ('vi-6-mo-tiem-moi', 'Sắp mở tiệm? LeNou lo cùng bạn: POS, số phone tiệm, phí cà thẻ, in ấn, TV quảng cáo và checklist ngày khai trương.'),
+]
+def ad_grid(ads, cls, lang):
+    cards = ''.join(f'<a href="assets/ads/{f}.jpg" style="display: block; border-radius: 18px; overflow: hidden; border: 1px solid {BORDER}; background: {PANEL}">'
+                    f'<img src="assets/ads/{f}.jpg" alt="{alt}" width="1080" height="1350" loading="lazy" style="display: block; width: 100%; height: auto"></a>'
+                    for f, alt in ads)
+    return f'<div class="{cls}" lang="{lang}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">{cards}</div>'
+gallery = (f'<section id="pictures" style="padding: 72px 0 24px">'
+           + wrap(f'<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; max-width: 760px">' + eyebrow('SEE IT IN ACTION') +
+                  f'<h2 style="margin: 0; font-size: 40px; line-height: 48px; font-weight: 800">LeNouPOS at a glance</h2>'
+                  f'<p style="margin: 0; font-size: 18px; line-height: 28px; color: {MUTED}">In English or Tiếng Việt. Tap a picture to see it full size.</p></div>'
+                  '<input type="radio" name="gal-lang" id="gal-en" class="gal-radio" checked><input type="radio" name="gal-lang" id="gal-vi" class="gal-radio">'
+                  '<div class="gal-tabs" role="group" aria-label="Language of the pictures" style="display: flex; gap: 10px; margin-bottom: 24px">'
+                  '<label for="gal-en" class="gal-tab">English</label><label for="gal-vi" class="gal-tab" lang="vi">Tiếng Việt</label></div>'
+                  + ad_grid(ADS_EN, 'gal-en', 'en') + ad_grid(ADS_VI, 'gal-vi', 'vi'))
+           + '</section>')
+
 steps = [('1', 'Check In', 'The customer checks in on the iPad or at the desk.'),
          ('2', 'Assign', 'Pick the service. The next technician by turn is chosen for you.'),
          ('3', 'Accept', 'The technician taps Accept on their phone or the break-room iPad.'),
@@ -212,7 +249,7 @@ cta = (f'<section style="padding: 64px 0 80px">'
               f'<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">' + btn('Get Started', 'pricing.html#get-started', big=True) + btn('Talk to Us', MAILTO, kind='outline', big=True) + '</div></div>')
        + '</section>')
 
-files['index.html'] = page('LeNouPOS · Salon POS for Nail Salons, Spas and Hair Salons', nav('Features') + hero + strip + features + flow + tech + pay + built + cta + footer(), 4700)
+files['index.html'] = page('LeNouPOS · Salon POS for Nail Salons, Spas and Hair Salons', nav('Features') + hero + strip + features + gallery + flow + tech + pay + built + cta + footer(), 4700)
 
 # ---------------- Pricing + Sign up ----------------
 inc = ['Front desk, check-in iPad and break-room iPad', 'Technician app for every staff member',
