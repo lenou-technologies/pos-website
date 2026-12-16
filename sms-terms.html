@@ -23,6 +23,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E0
 .gal-tab{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;border:1px solid #43363F;font-size:16px;font-weight:700;cursor:pointer;color:#F4EEE7}
 #gal-en:checked~.gal-tabs label[for=gal-en],#gal-vi:checked~.gal-tabs label[for=gal-vi]{background:#E0B46E;border-color:#E0B46E;color:#1E1720}
 #gal-en:focus-visible~.gal-tabs label[for=gal-en],#gal-vi:focus-visible~.gal-tabs label[for=gal-vi]{outline:2px solid #E0B46E;outline-offset:3px}
+a.ad{box-sizing:border-box;flex:0 0 calc((100% - 40px)/3 - .01px)}
+@media (max-width: 960px) {a.ad{flex-basis:calc((100% - 20px)/2 - .01px)}}
+@media (max-width: 640px) {a.ad{flex-basis:100%}}
 #gal-en:checked~.gal-vi,#gal-vi:checked~.gal-en{display:none !important}
 @media (max-width: 640px) {
   h1{font-size:38px !important;line-height:44px !important}
