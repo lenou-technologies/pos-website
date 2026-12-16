@@ -76,7 +76,7 @@ def nav(active):
             + wrap(f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; min-height: 80px; padding: 12px 0">'
                    f'<a href="index.html" aria-label="LeNou POS home" style="display: flex; align-items: center"><img src="{WORDMARK}" alt="LeNou POS" style="height: 34px; width: auto"></a>'
                    f'<span style="flex: 1"></span><nav aria-label="Main" style="display: flex; gap: 24px; flex-wrap: wrap">{links}</nav>'
-                   + btn('Get Started', 'pricing.html#get-started') + '</div>')
+                   + btn('Join the Waiting List', 'waitlist.html') + '</div>')
             + '</header>')
 
 def footer():
@@ -88,7 +88,7 @@ def footer():
                    f'<div style="display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 260px">'
                    f'<img src="{WORDMARK}" alt="LeNou POS" style="height: 30px; width: auto; align-self: flex-start">'
                    f'<span style="font-size: 15px; color: {MUTED}; line-height: 22px; max-width: 340px">The salon POS for nail salons, spas and hair salons. A product of LeNou Technologies LLC.</span></div>'
-                   + col('PRODUCT', [('Features', 'index.html#features'), ('Pricing', 'pricing.html'), ('Get Started', 'pricing.html#get-started')])
+                   + col('PRODUCT', [('Features', 'index.html#features'), ('Pricing', 'pricing.html'), ('Join the Waiting List', 'waitlist.html')])
                    + col('HELP', [('Support', 'support.html'), ('Privacy Policy', 'privacy.html'), ('Terms of Service', 'terms.html'), ('Text Message Terms', 'sms-terms.html')])
                    + '</div>'
                    f'<div style="margin-top: 36px; padding-top: 20px; border-top: 1px solid {BORDER}; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: {MUTED}">'
@@ -121,7 +121,7 @@ hero = (f'<section style="padding: 72px 0 56px">'
                + eyebrow('FOR NAIL SALONS, SPAS AND HAIR SALONS') +
                f'<h1 style="margin: 0; font-size: 56px; line-height: 62px; font-weight: 800; letter-spacing: -1px">Fair turns. Fast checkout. Happy technicians.</h1>'
                f'<p style="margin: 0; font-size: 20px; line-height: 30px; color: {MUTED}">LeNouPOS runs your front desk, turn list, appointments and payroll in one app for iPad and phone. Built by a salon owner and used every day in her own salon.</p>'
-               f'<div style="display: flex; flex-wrap: wrap; gap: 12px">' + btn('Get Started', 'pricing.html#get-started', big=True) + btn('See Pricing', 'pricing.html', kind='outline', big=True) + '</div>'
+               f'<div style="display: flex; flex-wrap: wrap; gap: 12px">' + btn('Join the Waiting List', 'waitlist.html', big=True) + btn('See Pricing', 'pricing.html', kind='outline', big=True) + '</div>'
                f'<span style="font-size: 15px; color: {MUTED}">$199 / month per location · first month free</span></div>'
                + device(BREAK, 'LeNouPOS break-room iPad: salon calendar, technicians ready for a client by turn, and the clock-in QR code')
                + '</div>')
@@ -269,7 +269,7 @@ cta = (f'<section style="padding: 64px 0 80px">'
        + wrap(f'<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">'
               f'<h2 style="margin: 0; font-size: 44px; line-height: 52px; font-weight: 800">Ready for a calmer front desk?</h2>'
               f'<p style="margin: 0; font-size: 19px; line-height: 28px; color: {MUTED}; max-width: 640px">First month free, then $199 a month per location. We set up your services, staff and stations with you.</p>'
-              f'<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">' + btn('Get Started', 'pricing.html#get-started', big=True) + btn('Talk to Us', MAILTO, kind='outline', big=True) + '</div></div>')
+              f'<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">' + btn('Join the Waiting List', 'waitlist.html', big=True) + btn('Talk to Us', MAILTO, kind='outline', big=True) + '</div></div>')
        + '</section>')
 
 files['index.html'] = page('LeNouPOS · Salon POS for Nail Salons, Spas and Hair Salons', nav('Features') + hero + strip + features + gallery + flow + tech + pay + built + cta + footer(), 4700)
@@ -306,8 +306,8 @@ def choice(label, opts, sel):
             f'<legend style="font-size: 15px; font-weight: 700; margin-bottom: 8px">{label}</legend>'
             f'<div style="display: flex; flex-wrap: wrap; gap: 10px">{o}</div></fieldset>')
 
-steps_gs = [('Email us', 'Write to contact@lenouai.com with your salon name, city and how many technicians you have.'),
-            ('We call you', 'We answer your questions and send a secure sign-up link to pay the $150 setup fee.'),
+steps_gs = [('Join the waiting list', 'Tell us your salon, your name and your phone number. It takes one minute and costs nothing.'),
+            ('We call you', 'We help a few salons at a time. When it is your turn, we answer your questions and show you LeNouPOS. If you like it, we send a secure sign-up link to pay the $150 setup fee.'),
             ('We set you up together', 'Services, staff, stations and your old POS data. Your first month is free.')]
 form = (f'<section id="get-started" aria-label="Get started" style="background: {PANEL}; border: 1px solid {BORDER}; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">'
         f'<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 30px; font-weight: 800">Get Started</h2>'
@@ -317,14 +317,15 @@ form = (f'<section id="get-started" aria-label="Get started" style="background: 
                   f'<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 800">{t}</span><span style="font-size: 15px; line-height: 23px; color: {MUTED}">{d}</span></span></li>'
                   for n, (t, d) in enumerate(steps_gs, 1))
         + '</ol>'
-        + f'<a href="{MAILTO}" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {GOLD}; color: {BG}; font-size: 18px; font-weight: 800; text-decoration: none">Email Us to Get Started</a>'
-        f'<span style="font-size: 14px; color: {MUTED}; text-align: center">contact@lenouai.com · By signing up you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</span></section>')
+        + f'<a href="waitlist.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {GOLD}; color: {BG}; font-size: 18px; font-weight: 800; text-decoration: none">Join the Waiting List</a>'
+        f'<span style="font-size: 14px; color: {MUTED}; text-align: center">Nothing to pay now. Questions? contact@lenouai.com · See our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</span></section>')
 
 faq_items = [
     ('Do I need a new card machine?', 'No. Keep your current terminal and merchant account. The front desk enters the card amount in LeNouPOS.'),
     ('Which devices does it run on?', 'iPad for the front desk, check-in and break room; iPhone or Android phones for staff.'),
     ('Can I keep my member cards and gift cards?', 'Yes. Your current card numbers keep working, and we help import balances and points from your old POS.'),
-    ('How do I pay?', 'You sign up and pay here on our website, not in the app.'),
+    ('How do I pay?', 'Joining the waiting list is free. When we set up your salon, you pay by a secure link on our website, not in the app.'),
+    ('How long is the wait?', 'We set up a few salons at a time so each one gets real help. We call in the order salons join.'),
     ('Will 1,000 texts be enough?', 'For most salons, yes. Texts are used mainly for first-time guests. When our customer app launches, regular guests get their reminders in the app instead of by text.'),
 ]
 faq = ''.join(f'<details style="background: {PANEL}; border: 1px solid {BORDER}; border-radius: 16px; padding: 18px 22px">'
@@ -335,7 +336,7 @@ pricing = (f'<section style="padding: 64px 0 24px">'
            + wrap(f'<div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; margin-bottom: 40px">' + eyebrow('PRICING') +
                   f'<h1 style="margin: 0; font-size: 52px; line-height: 60px; font-weight: 800">Simple price. No surprises.</h1>'
                   f'<p style="margin: 0; font-size: 19px; color: {MUTED}">One plan with every feature, for salons of every size.</p></div>'
-                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 28px; align-items: start">{price_card}{form}</div>')
+                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 28px; align-items: start">{price_card}{form}</div>')
            + '</section>'
            + f'<section style="padding: 48px 0 80px">'
            + wrap(f'<h2 style="margin: 0 0 20px; font-size: 32px; font-weight: 800">Questions</h2><div style="display: flex; flex-direction: column; gap: 12px">{faq}</div>')
@@ -395,19 +396,20 @@ privacy = [
     ('What we collect', ['Salon and staff accounts: names, email, phone, role, schedule, time clock and pay setup.',
                          'Customer records the salon enters: name, phone, birthday (month and day), visits, points, gift card and membership details, and notes.',
                          'Sales records: tickets, services, payments recorded, tips and discounts. We do not store card numbers.',
+                         'Waiting list: the salon name, your name, phone, email, city and what you tell us when you join the waiting list on this website.',
                          'Diagnostics: crash reports and app performance, without customer names, phone numbers or notes.']),
-    ('How we use it', ['To run the app for the salon, keep records accurate, send job alerts and paystubs, give support, and keep the service secure. We do not sell personal information and we do not use it for ads.']),
+    ('How we use it', ['To run the app for the salon, keep records accurate, send job alerts and paystubs, give support, and keep the service secure. We use the waiting list only to call or email you about LeNouPOS. We do not sell personal information and we do not use it for ads.']),
     ('Customer data belongs to the salon', ['Each salon controls its own customer records. A customer who wants their data changed or deleted can ask the salon or email us.']),
     ('Who we share with', ['Only service providers that help us run LeNouPOS: database and hosting, crash reporting, app updates and push notifications, and text messages when the salon turns them on. They may use the data only for us.']),
     ('Text messages', ['When you text LeNou Support, we use your phone number and messages only to answer you. Reply STOP to stop our texts at any time. '
                        'No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. '
                        'All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.']),
-    ('How long we keep it', ['While the salon’s account is active, and then as long as the law requires for tax and payroll records. A salon can ask for an export and deletion when it leaves.']),
+    ('How long we keep it', ['While the salon’s account is active, and then as long as the law requires for tax and payroll records. A salon can ask for an export and deletion when it leaves. Waiting list details: until you ask us to remove them (contact@lenouai.com).']),
     ('Security', ['Each salon’s data is kept separate. Staff see only what their role allows; technicians never see customers’ phone numbers.']),
     ('Children', ['LeNouPOS is a business app and is not meant for children under 13.']),
     ('Contact', ['contact@lenouai.com · LeNou Technologies LLC, 2532 Woods Edge Dr., Edmond, OK 73034']),
 ]
-files['privacy.html'] = page('Privacy Policy · LeNouPOS', nav('') + legal('Privacy Policy', 'December 2, 2026', privacy) + footer(), 2300)
+files['privacy.html'] = page('Privacy Policy · LeNouPOS', nav('') + legal('Privacy Policy', 'December 16, 2026', privacy) + footer(), 2300)
 
 terms = [
     ('Your account', ['The salon owner signs up on this website and is responsible for the staff accounts and devices they add.']),
@@ -441,6 +443,119 @@ sms_terms = [
 files['sms-terms.html'] = page('Text Message Terms · LeNouPOS', nav('') + legal('LeNou Support Text Message Terms', 'December 3, 2026', sms_terms) + footer(), 1900)
 
 files['terms.html'] = page('Terms of Service · LeNouPOS', nav('') + legal('Terms of Service', 'November 18, 2026', terms) + footer(), 1900)
+
+# ---------------- Waiting list (owner decision 16/12/2026) ----------------
+# English / Tiếng Việt on one page; waitlist.html?vi opens in Vietnamese (the link for Facebook).
+# The form goes to the Edge Function lenou-billing (action "waitlist", lenoupos SQL 187). No key, nothing paid.
+WAIT_FN = 'https://hhjcidzrkfreuncxxrvh.supabase.co/functions/v1/lenou-billing'
+US_STATES = [('AL','Alabama'),('AK','Alaska'),('AZ','Arizona'),('AR','Arkansas'),('CA','California'),('CO','Colorado'),('CT','Connecticut'),('DE','Delaware'),('DC','District of Columbia'),
+             ('FL','Florida'),('GA','Georgia'),('HI','Hawaii'),('ID','Idaho'),('IL','Illinois'),('IN','Indiana'),('IA','Iowa'),('KS','Kansas'),('KY','Kentucky'),('LA','Louisiana'),('ME','Maine'),
+             ('MD','Maryland'),('MA','Massachusetts'),('MI','Michigan'),('MN','Minnesota'),('MS','Mississippi'),('MO','Missouri'),('MT','Montana'),('NE','Nebraska'),('NV','Nevada'),('NH','New Hampshire'),
+             ('NJ','New Jersey'),('NM','New Mexico'),('NY','New York'),('NC','North Carolina'),('ND','North Dakota'),('OH','Ohio'),('OK','Oklahoma'),('OR','Oregon'),('PA','Pennsylvania'),('RI','Rhode Island'),
+             ('SC','South Carolina'),('SD','South Dakota'),('TN','Tennessee'),('TX','Texas'),('UT','Utah'),('VT','Vermont'),('VA','Virginia'),('WA','Washington'),('WV','West Virginia'),('WI','Wisconsin'),('WY','Wyoming')]
+def two(en, vi):
+    return f'<span class="l-en">{en}</span><span class="l-vi" lang="vi">{vi}</span>'
+def wbox(name, en, vi, kind='text', auto='off', need=True, mx=100, wide=False, control=''):
+    opt = '' if need else ' ' + f'<span style="font-weight: 400; color: {MUTED}">' + two('(optional)', '(không bắt buộc)') + '</span>'
+    c = control or f'<input id="w-{name}" name="{name}" type="{kind}" autocomplete="{auto}" maxlength="{mx}"' + (' required' if need else '') + '>'
+    return f'<div class="wf{" wide" if wide else ""}"><label for="w-{name}">{two(en, vi)}{opt}</label>{c}</div>'
+wstate = '<select id="w-state" name="state" autocomplete="address-level1" required><option value=""></option>' + ''.join(f'<option value="{k}">{n}</option>' for k, n in US_STATES) + '</select>'
+wstaff = '<select id="w-staff_count" name="staff_count"><option value=""></option>' + ''.join(f'<option value="{x}">{x.replace("-", "–")}</option>' for x in ('1-5', '6-10', '11-20', '21+')) + '</select>'
+WAIT_CSS = f"""<style>
+[hidden]{{display:none !important}}
+html[data-lang=en] .l-vi,html[data-lang=vi] .l-en{{display:none !important}}
+.wf{{display:flex;flex-direction:column;gap:8px;min-width:0}}.wf label{{font-size:15px;font-weight:700}}
+.wf input,.wf select,.wf textarea{{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border-radius:12px;border:1px solid #8A7882;background:{DEEP};color:{TEXT};font:400 17px Inter,system-ui,sans-serif}}
+.wf textarea{{height:96px;padding:14px 16px;resize:vertical}}
+.wf input:focus-visible,.wf select:focus-visible,.wf textarea:focus-visible{{outline:2px solid {GOLD};outline-offset:2px}}
+.wf [aria-invalid=true]{{border-color:#E57373}}
+.wgrid{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}.wide{{grid-column:1/-1}}
+.wlang{{display:flex;gap:10px}}.wlang button{{height:44px;padding:0 20px;border-radius:12px;border:1px solid {BORDER2};background:transparent;color:{TEXT};font:700 16px Inter,system-ui,sans-serif;cursor:pointer}}
+.wlang button[aria-pressed=true]{{background:{GOLD};border-color:{GOLD};color:{BG}}}
+.wsend{{height:56px;border:0;border-radius:14px;background:{GOLD};color:{BG};font:800 18px Inter,system-ui,sans-serif;cursor:pointer;width:100%}}.wsend[disabled]{{opacity:.6;cursor:default}}
+.whide{{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}}
+@media (max-width:640px){{.wgrid{{grid-template-columns:1fr}}.wcard{{padding:24px 20px !important}}}}
+</style>"""
+WAIT_JS = """<script>
+(function () {
+  var root = document.documentElement, form = document.getElementById('wform'), err = document.getElementById('werr'), send = document.getElementById('wsend');
+  var q = new URLSearchParams(location.search);
+  var MSG = {
+    en: { salon: 'Please type your salon name.', name: 'Please type your name.', phone: 'Please type a 10-digit US phone number.', email: 'Please check the email, or leave it empty.', city: 'Please type your city.', state: 'Please pick your state.', note: 'Please make the note shorter.',
+      many: 'Too many tries. Please wait an hour, or call (855) 536-6824.', net: 'We could not save it. Please try again, or call (855) 536-6824.', send: 'Join the Waiting List', busy: 'Sending…', title: 'Join the Waiting List · LeNouPOS' },
+    vi: { salon: 'Bạn điền tên tiệm giúp mình.', name: 'Bạn điền tên của bạn giúp mình.', phone: 'Số phone cần đủ 10 số của Mỹ.', email: 'Bạn xem lại email, hoặc để trống.', city: 'Bạn điền thành phố giúp mình.', state: 'Bạn chọn tiểu bang giúp mình.', note: 'Lời nhắn hơi dài, bạn viết ngắn lại giúp mình.',
+      many: 'Bạn gửi nhiều lần quá. Chờ một tiếng rồi thử lại, hoặc gọi (855) 536-6824.', net: 'Chưa lưu được. Bạn thử lại, hoặc gọi (855) 536-6824.', send: 'Vào danh sách chờ', busy: 'Đang gửi…', title: 'Vào danh sách chờ · LeNouPOS' }
+  };
+  var lang = q.has('vi') || q.get('lang') === 'vi' ? 'vi' : 'en';
+  function say(t) { err.textContent = t || ''; }
+  function setLang(l) {
+    lang = l; root.setAttribute('data-lang', l); root.lang = l; document.title = MSG[l].title; send.textContent = MSG[l].send; say('');
+    document.querySelectorAll('.wlang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === l)); });
+  }
+  document.querySelectorAll('.wlang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.value); }); });
+  setLang(lang);
+  function bad(field) {
+    var el = document.getElementById('w-' + field);
+    say(MSG[lang][field] || MSG[lang].net);
+    if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
+  }
+  form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); say('');
+    var body = { action: 'waitlist', language: lang };
+    new FormData(form).forEach(function (v, k) { body[k] = String(v).trim(); });
+    var need = ['salon', 'name', 'phone', 'city', 'state'];
+    for (var i = 0; i < need.length; i++) if (!body[need[i]]) return bad(need[i]);
+    var d = body.phone.replace(/[^0-9]/g, '');
+    if (d.length === 11 && d[0] === '1') d = d.slice(1);
+    if (!/^[2-9][0-9]{9}$/.test(d)) return bad('phone');
+    send.disabled = true; send.textContent = MSG[lang].busy;
+    fetch(form.getAttribute('data-to'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (r) {
+        if (r.j && r.j.ok) {
+          document.getElementById('wbox').hidden = true;
+          var done = document.getElementById('wdone'); done.hidden = false; done.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' });
+        } else if (r.s === 429) say(MSG[lang].many);
+        else if (r.j && r.j.error === 'check') bad(r.j.field);
+        else say(MSG[lang].net);
+      })
+      .catch(function () { say(MSG[lang].net); })
+      .then(function () { send.disabled = false; send.textContent = MSG[lang].send; });
+  });
+})();
+</script>"""
+wform = (f'<form id="wform" data-to="{WAIT_FN}" novalidate><div class="wgrid">'
+         + wbox('salon', 'Salon Name', 'Tên Tiệm', auto='organization', wide=True)
+         + wbox('name', 'Your Name', 'Tên Của Bạn', auto='name', mx=80) + wbox('phone', 'Phone', 'Số Phone', kind='tel', auto='tel', mx=20)
+         + wbox('city', 'City', 'Thành Phố', auto='address-level2', mx=60) + wbox('state', 'State', 'Tiểu Bang', control=wstate)
+         + wbox('email', 'Email', 'Email', kind='email', auto='email', need=False, mx=200, wide=True)
+         + wbox('staff_count', 'How Many Technicians', 'Tiệm Có Bao Nhiêu Thợ', need=False, control=wstaff) + wbox('pos_now', 'POS or Card Machine You Use Now', 'POS Hoặc Máy Cà Thẻ Đang Dùng', need=False, mx=80)
+         + wbox('note', 'Anything We Should Know', 'Bạn Muốn Nhắn Gì Thêm', need=False, wide=True, control='<textarea id="w-note" name="note" maxlength="300"></textarea>')
+         + '</div><div class="whide" aria-hidden="true"><label for="w-website">Website</label><input id="w-website" name="website" tabindex="-1" autocomplete="off"></div>'
+         f'<p id="werr" role="alert" style="min-height: 24px; margin: 14px 0; font-size: 16px; font-weight: 600; color: #F0A0A0"></p>'
+         '<button id="wsend" class="wsend" type="submit">Join the Waiting List</button>'
+         f'<p style="margin: 14px 0 0; font-size: 14px; line-height: 22px; color: {MUTED}">'
+         + two('By joining, you agree that LeNou may call or email you about LeNouPOS. Nothing to pay now. See our <a href="privacy.html">Privacy Policy</a>.',
+               'Khi vào danh sách, bạn đồng ý cho LeNou gọi hoặc email về LeNouPOS. Chưa phải trả tiền gì. Xem <a href="privacy.html">Privacy Policy</a>.') + '</p></form>')
+wsteps = [('We call in the order salons join.', 'LeNou gọi theo thứ tự tiệm đăng ký.'),
+          ('We show you LeNouPOS and answer your questions.', 'Mình cho bạn xem LeNouPOS và trả lời câu hỏi.'),
+          ('If you like it, we set it up with you. First month free.', 'Bạn thích thì mình cài cùng bạn. Tháng đầu miễn phí.')]
+waitpage = (WAIT_CSS + f'<section style="padding: 48px 0 80px">'
+    + wrap('<div id="wbox" style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">'
+           '<div class="wlang" role="group" aria-label="Language"><button type="button" value="en" aria-pressed="true">English</button><button type="button" value="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div>'
+           f'<div style="display: flex; flex-direction: column; gap: 12px"><h1 style="margin: 0; font-size: 46px; line-height: 54px; font-weight: 800">{two("Join the Waiting List", "Vào danh sách chờ")}</h1>'
+           f'<p style="margin: 0; font-size: 18px; line-height: 28px; color: {MUTED}">' + two('Free to join. We set up a few salons at a time, so each one gets real help.', 'Đăng ký miễn phí. LeNou giúp mỗi lần vài tiệm, để làm kỹ cho từng tiệm.') + '</p></div>'
+           f'<div class="wcard" style="background: {PANEL}; border: 1px solid {BORDER}; border-radius: 24px; padding: 32px">{wform}</div>'
+           '<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">'
+           + ''.join(f'<li style="display: flex; gap: 14px; align-items: center"><span style="flex: none; width: 34px; height: 34px; border-radius: 17px; background: {GOLD}; color: {BG}; font-weight: 800; display: flex; align-items: center; justify-content: center">{n}</span><span style="font-size: 16px; line-height: 24px">{two(a, b)}</span></li>' for n, (a, b) in enumerate(wsteps, 1))
+           + '</ol></div>'
+           f'<div id="wdone" hidden tabindex="-1" style="max-width: 760px; margin: 0 auto; background: {PANEL}; border: 1px solid {BORDER}; border-radius: 24px; padding: 40px 32px; outline: none">'
+           f'<h1 style="margin: 0 0 12px; font-size: 40px; line-height: 48px; font-weight: 800">{two("You are on the list", "Bạn đã vào danh sách")}</h1>'
+           f'<p style="margin: 0 0 24px; font-size: 18px; line-height: 28px; color: {MUTED}">' + two('Thank you! We will call you when it is your turn. Questions before then? Call (855) 536-6824 or email contact@lenouai.com.', 'Cảm ơn bạn! Tới lượt, LeNou sẽ gọi bạn. Muốn hỏi trước thì gọi (855) 536-6824 hoặc email contact@lenouai.com.') + '</p>'
+           + btn(two('See Features', 'Xem tính năng'), 'index.html#features', big=True) + '</div>')
+    + '</section>' + WAIT_JS)
+files['waitlist.html'] = page('Join the Waiting List · LeNouPOS', nav('') + waitpage + footer(), 1600, 'Join the LeNouPOS waiting list: free, nothing to pay now. Danh sách chờ LeNouPOS cho chủ tiệm nail, spa và hair salon.').replace('<html lang="en">', '<html lang="en" data-lang="en">')
 
 for f, src in files.items():
     open(f'{root}/{f}', 'w').write(src)
