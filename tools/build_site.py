@@ -282,13 +282,35 @@ inc = ['Front desk, check-in iPad and break-room iPad', 'Technician app for ever
 incl = ''.join(f'<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 26px">'
                f'{icon("<path d=\"M20 6 9 17l-5-5\"></path>", 22, GREEN)}<span>{i}</span></li>' for i in inc)
 price_card = (f'<div style="background: {PANEL}; border: 1px solid {GOLD}; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px">'
-              + eyebrow('ONE PLAN, EVERYTHING INCLUDED') +
+              + eyebrow('LENOUPOS') +
               f'<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 72px; line-height: 76px; font-weight: 800">$199</span>'
               f'<span style="font-size: 20px; color: {MUTED}">/ month per location</span></div>'
               f'<span style="font-size: 16px; color: {MUTED}; line-height: 24px">First month free. One-time $150 setup fee, paid at sign-up. Billed monthly, cancel any time.</span>'
               f'<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">{incl}</ul>'
               f'<div style="padding: 16px 18px; border-radius: 14px; background: {PANEL2}; font-size: 15px; line-height: 23px; color: {MUTED}">'
-              f'Card payments stay on your own card terminal and merchant account. LeNouPOS does not charge a fee per payment.</div></div>')
+              f'Card payments stay on your own card terminal and merchant account. LeNouPOS does not charge a fee per payment.</div>'
+              + f'<a href="waitlist.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {GOLD}; color: {BG}; font-size: 18px; font-weight: 800; text-decoration: none">Join the Waiting List</a></div>')
+
+# LeNouPOS + Phone (owner 17/12/2026: two plans; shown as Coming Soon until the
+# lawyer confirms LeNou's duties as a phone provider).
+phone_inc = ['Business phone line for your salon', '1 cordless phone set, lent to you',
+             '2,000 call minutes a month; then $25 for each extra 1,000',
+             'Caller ID on the front desk iPad: who is calling, last visit and points',
+             'Hold music, a menu (hours, address, prices) and voicemail',
+             'Two-way texts with your guests at the front desk']
+phone_incl = ''.join(f'<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 26px">'
+                     f'{icon("<path d=\"M20 6 9 17l-5-5\"></path>", 22, GREEN)}<span>{i}</span></li>' for i in phone_inc)
+phone_card = (f'<div style="background: {PANEL}; border: 1px solid {BORDER}; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px">'
+              f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">' + eyebrow('LENOUPOS + PHONE') +
+              f'<span style="font-size: 12px; font-weight: 800; letter-spacing: 1.2px; color: {BG}; background: {GOLD}; border-radius: 999px; padding: 5px 12px">COMING SOON</span></div>'
+              f'<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 72px; line-height: 76px; font-weight: 800">$249</span>'
+              f'<span style="font-size: 20px; color: {MUTED}">/ month per location</span></div>'
+              f'<span style="font-size: 16px; color: {MUTED}; line-height: 24px">First month free. One-time $250 setup fee. Billed monthly, cancel any time.</span>'
+              f'<span style="font-size: 17px; font-weight: 700">Everything in LeNouPOS, plus:</span>'
+              f'<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">{phone_incl}</ul>'
+              f'<div style="padding: 16px 18px; border-radius: 14px; background: {PANEL2}; font-size: 15px; line-height: 23px; color: {MUTED}">'
+              f'More phones $10 a month each. Phones are lent and returned when the plan ends; if not returned, $185 for the phone set and $75 for each extra phone.</div>'
+              f'<a href="waitlist.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {GOLD}; color: {BG}; font-size: 18px; font-weight: 800; text-decoration: none">Join the Waiting List</a></div>')
 
 def field(label, ph_id, kind='text', full=False, hint=''):
     span = 'grid-column: 1 / -1;' if full else ''
@@ -307,7 +329,7 @@ def choice(label, opts, sel):
             f'<div style="display: flex; flex-wrap: wrap; gap: 10px">{o}</div></fieldset>')
 
 steps_gs = [('Join the waiting list', 'Tell us your salon, your name and your phone number. It takes one minute and costs nothing.'),
-            ('We call you', 'We help a few salons at a time. When it is your turn, we answer your questions and show you LeNouPOS. If you like it, we send a secure sign-up link to pay the $150 setup fee.'),
+            ('We call you', 'We help a few salons at a time. When it is your turn, we answer your questions and show you LeNouPOS. If you like it, we send a secure sign-up link to pay the setup fee.'),
             ('We set you up together', 'Services, staff, stations and your old POS data. Your first month is free.')]
 form = (f'<section id="get-started" aria-label="Get started" style="background: {PANEL}; border: 1px solid {BORDER}; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 22px">'
         f'<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 30px; font-weight: 800">Get Started</h2>'
@@ -326,6 +348,7 @@ faq_items = [
     ('Can I keep my member cards and gift cards?', 'Yes. Your current card numbers keep working, and we help import balances and points from your old POS.'),
     ('How do I pay?', 'Joining the waiting list is free. When we set up your salon, you pay by a secure link on our website, not in the app.'),
     ('How long is the wait?', 'We set up a few salons at a time so each one gets real help. We call in the order salons join.'),
+    ("Can I keep my salon's phone number?", 'Yes. With LeNouPOS + Phone we move your current number to LeNou, and it stays yours: if you ever leave, we release it to your new phone company.'),
     ('Will 1,000 texts be enough?', 'For most salons, yes. Texts are used mainly for first-time guests. When our customer app launches, regular guests get their reminders in the app instead of by text.'),
 ]
 faq = ''.join(f'<details style="background: {PANEL}; border: 1px solid {BORDER}; border-radius: 16px; padding: 18px 22px">'
@@ -335,8 +358,10 @@ faq = ''.join(f'<details style="background: {PANEL}; border: 1px solid {BORDER};
 pricing = (f'<section style="padding: 64px 0 24px">'
            + wrap(f'<div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; margin-bottom: 40px">' + eyebrow('PRICING') +
                   f'<h1 style="margin: 0; font-size: 52px; line-height: 60px; font-weight: 800">Simple price. No surprises.</h1>'
-                  f'<p style="margin: 0; font-size: 19px; color: {MUTED}">One plan with every feature, for salons of every size.</p></div>'
-                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 28px; align-items: start">{price_card}{form}</div>')
+                  f'<p style="margin: 0; font-size: 19px; color: {MUTED}">Two plans with every feature, for salons of every size.</p></div>'
+                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 28px; align-items: start">{price_card}{phone_card}</div>'
+                  f'<p style="margin: 24px 0 40px; text-align: center; font-size: 16px; color: {MUTED}">Both plans: first month free · cancel any time · unlimited staff and devices · up to 1,000 texts a month.</p>'
+                  f'<div style="max-width: 720px; margin: 0 auto">{form}</div>')
            + '</section>'
            + f'<section style="padding: 48px 0 80px">'
            + wrap(f'<h2 style="margin: 0 0 20px; font-size: 32px; font-weight: 800">Questions</h2><div style="display: flex; flex-direction: column; gap: 12px">{faq}</div>')
