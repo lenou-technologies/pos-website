@@ -360,8 +360,7 @@ pricing = (f'<section style="padding: 64px 0 24px">'
                   f'<h1 style="margin: 0; font-size: 52px; line-height: 60px; font-weight: 800">Simple price. No surprises.</h1>'
                   f'<p style="margin: 0; font-size: 19px; color: {MUTED}">Two plans with every feature, for salons of every size.</p></div>'
                   f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 28px; align-items: start">{price_card}{phone_card}</div>'
-                  f'<p style="margin: 24px 0 40px; text-align: center; font-size: 16px; color: {MUTED}">Both plans: first month free · cancel any time · unlimited staff and devices · up to 1,000 texts a month.</p>'
-                  f'<div style="max-width: 720px; margin: 0 auto">{form}</div>')
+                  f'<p style="margin: 24px 0 0; text-align: center; font-size: 16px; color: {MUTED}">Both plans: first month free · cancel any time · unlimited staff and devices · up to 1,000 texts a month.</p>')
            + '</section>'
            + f'<section style="padding: 48px 0 80px">'
            + wrap(f'<h2 style="margin: 0 0 20px; font-size: 32px; font-weight: 800">Questions</h2><div style="display: flex; flex-direction: column; gap: 12px">{faq}</div>')
