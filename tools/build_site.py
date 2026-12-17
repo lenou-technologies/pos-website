@@ -291,8 +291,7 @@ price_card = (f'<div style="background: {PANEL}; border: 1px solid {GOLD}; borde
               f'Card payments stay on your own card terminal and merchant account. LeNouPOS does not charge a fee per payment.</div>'
               + f'<a href="waitlist.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {GOLD}; color: {BG}; font-size: 18px; font-weight: 800; text-decoration: none">Join the Waiting List</a></div>')
 
-# LeNouPOS + Phone (owner 17/12/2026: two plans; shown as Coming Soon until the
-# lawyer confirms LeNou's duties as a phone provider).
+# LeNouPOS + Phone (owner 17/12/2026: two plans; both lead to the Waiting List).
 phone_inc = ['Business phone line for your salon', '1 cordless phone set, lent to you',
              '2,000 call minutes a month; then $25 for each extra 1,000',
              'Caller ID on the front desk iPad: who is calling, last visit and points',
@@ -301,8 +300,7 @@ phone_inc = ['Business phone line for your salon', '1 cordless phone set, lent t
 phone_incl = ''.join(f'<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 26px">'
                      f'{icon("<path d=\"M20 6 9 17l-5-5\"></path>", 22, GREEN)}<span>{i}</span></li>' for i in phone_inc)
 phone_card = (f'<div style="background: {PANEL}; border: 1px solid {BORDER}; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px">'
-              f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">' + eyebrow('LENOUPOS + PHONE') +
-              f'<span style="font-size: 12px; font-weight: 800; letter-spacing: 1.2px; color: {BG}; background: {GOLD}; border-radius: 999px; padding: 5px 12px">COMING SOON</span></div>'
+              + eyebrow('LENOUPOS + PHONE') +
               f'<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 72px; line-height: 76px; font-weight: 800">$249</span>'
               f'<span style="font-size: 20px; color: {MUTED}">/ month per location</span></div>'
               f'<span style="font-size: 16px; color: {MUTED}; line-height: 24px">First month free. One-time $250 setup fee. Billed monthly, cancel any time.</span>'
